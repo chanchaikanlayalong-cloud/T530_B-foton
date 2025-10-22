@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>T530 Foton Database Viewer</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f7f7f7; }
+    h1 { color: #333; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; background: white; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background: #007bff; color: white; }
+    input[type=text] { padding: 8px; width: 300px; }
+    input[type=submit] { padding: 8px 16px; background: #28a745; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🔍 ค้นหาข้อมูล IMEI จากฐานข้อมูล T530_foton</h1>
+  <form method="post">
+    <input type="text" name="imei" placeholder="กรอก IMEI" value="{{ imei_search }}" required>
+    <input type="submit" value="ค้นหา">
+  </form>
+
+  {% if results %}
+    <table>
+      <tr>
+        {% for key in results[0].keys() %}
+          <th>{{ key }}</th>
+        {% endfor %}
+      </tr>
+      {% for row in results %}
+      <tr>
+        {% for value in row.values() %}
+          <td>{{ value }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+  {% elif imei_search %}
+    <p>❌ ไม่พบข้อมูลของ IMEI {{ imei_search }}</p>
+  {% endif %}
+</body>
+</html>
